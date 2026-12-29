@@ -88,7 +88,13 @@ for (const [name, viewport] of [
 		const { page, browser } = await answered(t, viewport);
 		const shots = process.env.PI_ROAM_SHOTS;
 		const shot = async (what: string) => {
-			if (shots !== undefined) await browser.screenshot(`${shots}/${name}-${what}.png`);
+			if (shots === undefined) return;
+			for (const scheme of ["dark", "light"] as const) {
+				await browser.colorScheme(scheme);
+				// Fills fade to their new colour.
+				await new Promise((done) => setTimeout(done, 700));
+				await browser.screenshot(`${shots}/${name}-${what}-${scheme}.png`);
+			}
 		};
 		const cite = async (words: string, comment: string) => {
 			assert.equal(await browser.evaluate(select(words)), true, `"${words}" is on the page`);

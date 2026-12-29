@@ -3,15 +3,16 @@
 A [Pi Roam](https://pi.dev/roam) plugin: highlight text in a conversation, comment on it, and send as many of these
 citations as you like in one message.
 
-<img alt="A session with three citations in the message box; the first one's comment is open for editing and its text is marked in the answer" src="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/edit.png" width="864">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/edit-light.png">
+  <img alt="A session with three citations in the message box; the first one's comment is open for editing and its text is marked in the answer" src="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/edit-dark.png" width="864">
+</picture>
 
 ## Install
 
 ```sh
-pi-roam plugin install npm:@dbachelder/pi-roam-cite
+pi-roam plugin install git:github.com/dbachelder/pi-roam-cite
 ```
-
-Or from git: `pi-roam plugin install git:github.com/dbachelder/pi-roam-cite`.
 
 Built against Pi Roam 1.12.0; it needs that or a newer 1.x.
 
@@ -25,7 +26,10 @@ Press a citation in the message box to change its comment or remove it. It is a 
 undo and dragging work too, and it stays in the draft when you reload. Press one in a sent message to read it whole and
 go to where it came from.
 
-<img alt="The Cite button below selected text on a phone" src="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/phone.png" width="300">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/phone-light.png">
+  <img alt="The Cite button below selected text on a phone" src="https://raw.githubusercontent.com/dbachelder/pi-roam-cite/main/screenshots/phone-dark.png" width="300">
+</picture>
 
 ## What the agent gets
 
@@ -50,4 +54,5 @@ npm run test:page   # in Chromium, on a desktop and a phone; PI_ROAM_SHOTS=<fold
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The quote icon is from Google's [Material Symbols](https://github.com/google/material-design-icons)
+(Apache-2.0).
