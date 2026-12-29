@@ -1,0 +1,96 @@
+/* The Cite button at a selection, the comment's panel, a citation's chip and its quick look. Elanor's tokens only. */
+
+.float {
+	position: fixed;
+	z-index: 4;
+	box-sizing: border-box;
+	background: var(--semantic-color-background-canvas);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-edge);
+	border-radius: var(--semantic-dimension-radius-small);
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+}
+
+.button {
+	/* A press on it must not start a selection, nor a long press a phone's menu. */
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
+	touch-action: manipulation;
+}
+
+.panel {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(24rem, calc(100vw - 16px));
+	padding: var(--semantic-dimension-space-padding-medium);
+}
+
+.panel[data-narrow] {
+	inline-size: calc(100vw - 16px);
+}
+
+.look {
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.quote {
+	flex: none;
+	margin: 0;
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	border-inline-start: 2px solid var(--semantic-color-border-primary);
+	max-block-size: 6lh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.panel .quote {
+	max-block-size: 3lh;
+}
+
+.said {
+	margin: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+.note {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.remove {
+	margin-inline-end: auto;
+}
+
+.link {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.editable {
+	cursor: pointer;
+}
+
+/* The passage being commented on: the browser drops its selection once the comment has the focus. */
+::highlight(dbachelder-cite) {
+	background-color: color-mix(in srgb, var(--semantic-color-background-fill-selected, Highlight) 35%, transparent);
+}

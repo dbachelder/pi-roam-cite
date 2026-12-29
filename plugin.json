@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "dbachelder.cite",
+	"version": "0.1.0",
+	"title": "Cite",
+	"description": "Highlight text in a conversation, comment on it, and send as many of these citations as you like in one message.",
+	"requires": ["pi.harness", "pi.mentions", "pi.sessions", "pi.transcript"]
+}
