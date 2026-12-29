@@ -11,8 +11,10 @@ citations as you like in one message.
 ## Install
 
 ```sh
-pi-roam plugin install git:github.com/dbachelder/pi-roam-cite
+pi-roam plugin install npm:@dbachelder/pi-roam-cite
 ```
+
+Or from git: `pi-roam plugin install git:github.com/dbachelder/pi-roam-cite`.
 
 Built against Pi Roam 1.12.0; it needs that or a newer 1.x.
 
